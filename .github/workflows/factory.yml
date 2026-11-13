@@ -1,0 +1,56 @@
+# Trigger: add the label `factory:ready` to an issue → this job runs the factory on it.
+# Requires repo secret ANTHROPIC_API_KEY. Uses the built-in GITHUB_TOKEN to push the branch,
+# open a draft PR and comment. (PRs opened with GITHUB_TOKEN don't trigger other workflows;
+# use a GitHub App / PAT token instead if CI should run on factory PRs.)
+name: software-factory
+
+on:
+  issues:
+    types: [labeled]
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: Issue number to run through the factory
+        required: true
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: factory-issue-${{ github.event.issue.number || inputs.issue }}
+  cancel-in-progress: false
+
+jobs:
+  factory:
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'factory:ready'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Claude Code
+        run: npm install -g @anthropic-ai/claude-code
+      - name: Configure git
+        run: |
+          git config --global user.name  "software-factory[bot]"
+          git config --global user.email "software-factory@users.noreply.github.com"
+      - name: Run factory
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          FACTORY_REPO: ${{ github.repository }}
+          FACTORY_BASE: ${{ github.event.repository.default_branch }}
+        run: ./vm-factory-poc/factory.sh run "${{ github.event.issue.number || inputs.issue }}" --publish
+      - name: Upload run artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: factory-run
+          path: .factory/runs/
+          include-hidden-files: true

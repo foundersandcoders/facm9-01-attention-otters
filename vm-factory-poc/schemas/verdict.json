@@ -1,0 +1,7 @@
+{"type":"object","properties":{
+  "pass":{"type":"boolean"},
+  "criteria":{"type":"array","items":{"type":"object","properties":{
+     "criterion":{"type":"string"},"met":{"type":"boolean"},"evidence":{"type":"string"}},
+     "required":["criterion","met","evidence"]}},
+  "feedback":{"type":"string"}},
+ "required":["pass","criteria","feedback"]}

@@ -1,0 +1,13 @@
+<!-- Paste into a GitHub issue body, then add the label `factory:ready`. -->
+## Story
+As a player, I want to …, so that …
+
+## Acceptance criteria
+- [ ] …
+- [ ] …
+
+## Out of scope
+- …
+
+<!-- Optional: for bigger features put the spec in the repo and link it here instead:
+     Spec: specs/001-hello-pet/spec.md -->

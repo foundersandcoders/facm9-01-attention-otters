@@ -1,0 +1,4 @@
+{"type":"object","properties":{
+  "acceptance_criteria":{"type":"array","items":{"type":"string"},"minItems":1,"maxItems":6},
+  "assumptions":{"type":"array","items":{"type":"string"}}},
+ "required":["acceptance_criteria","assumptions"]}

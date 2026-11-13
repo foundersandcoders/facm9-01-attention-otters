@@ -1,0 +1,6 @@
+{"type":"object","properties":{
+  "summary":{"type":"string","description":"2-4 sentences: what was built"},
+  "files_changed":{"type":"array","items":{"type":"string"}},
+  "check_command":{"type":"string","description":"single shell command, run from repo root, that runs all checks"},
+  "tests_passed_locally":{"type":"boolean"}},
+ "required":["summary","files_changed","check_command","tests_passed_locally"]}
